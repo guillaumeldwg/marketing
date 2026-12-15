@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions Marketing fondamental</title>
+<meta name="claude:search" content="Site de révision pour un partiel de marketing fondamental de licence, sous forme de QCM. On s'entraîne sur une banque de questions par partie du cours, avec correction expliquée, flashcards des auteurs et modèles, fiches de synthèse par chapitre, tableau des pièges classiques et planning de révision à cocher. Présenté comme une grille de réponses de QCM, à l'encre bleue avec les corrections au stylo rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+<style>
+/* VOICE  everyday study tool, calm and quick, exam-week energy
+   IDEA   a QCM answer sheet: bubbles filled in blue ink, corrections in red pen, ruled paper
+   PICTURE the live answer sheet itself, a big question card with lettered bubbles
+   COLOUR  white paper, ink #14161f, bleu stylo #1f3fbf band, red pen #d8283b, pink margin rule
+   TYPE   Archivo 800 titles, Inter text, Caveat only for the red-pen remarks
+   LAYOUT blue band with title, countdown and tabs; sheet left, filters and progress right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--paper:light-dark(#ffffff,#161a26);--ink:light-dark(#14161f,#e8eaf2);--soft:light-dark(#5b6072,#a3a9bd);--line:light-dark(#dfe3ee,#2a3042);--rule:light-dark(#eef1f8,#1d2231);--blue:#1f3fbf;--blueink:light-dark(#1f3fbf,#8fa6ff);--blue2:light-dark(#e8ecfb,#1e2640);--red:light-dark(#d8283b,#ff6b78);--red2:light-dark(#fdecee,#3a1d24);--pink:light-dark(#f4a6bd,#7a3a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 0 0}
+.top .wrap{display:grid;gap:16px}
+.toprow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.top p{margin:6px 0 0;color:#d6defc;font-size:15px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px;min-width:7.5em}
+.kpi b{display:block;font:800 26px/1.1 Archivo,sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:#d6defc}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;min-height:44px}
+.tabs a:hover{background:rgba(255,255,255,.12)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--blueink)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div>
+        <h1>Marketing fondamental</h1>
+        <p>Révisions du partiel QCM, à partir des 5 supports du CM (intro et parties 1 à 4)</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="kDays">J-7</b><span>partiel mer. 16 déc.</span></div>
+        <div class="kpi"><b id="kSeen">0</b><span>questions vues</span></div>
+        <div class="kpi"><b id="kRate">–</b><span>de bonnes réponses</span></div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#qcm">QCM</a><a href="#cartes">Flashcards</a><a href="#fiches">Fiches</a><a href="#pieges">Pièges</a><a href="#planning">Planning</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.view{display:none;padding:28px 0 56px}
+.view.on{display:block}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:54px;border-left:2px solid var(--pink)}
+.sheet-in{padding:22px 24px 26px 78px;position:relative}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft)}
+.tag{background:var(--blue2);color:var(--blueink);border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px}
+.qnum{position:absolute;left:0;width:54px;text-align:center;top:24px;font:800 20px Archivo,sans-serif;color:var(--blueink)}
+.qtext{font:600 clamp(20px,2.4vw,25px)/1.3 Inter,sans-serif;margin:16px 0 20px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;font-size:16px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--blueink)}
+.bub{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font:700 14px Inter,sans-serif;color:var(--soft)}
+.opt.ok{border-color:var(--blueink);background:var(--blue2)}
+.opt.ok .bub{background:var(--blueink);border-color:var(--blueink);color:var(--paper)}
+.opt.ko{border-color:var(--red);background:var(--red2)}
+.opt.ko .bub{border-color:var(--red);color:var(--red);box-shadow:0 0 0 3px var(--red2),0 0 0 5px var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:none}
+.fb.on{display:block}
+.fb .pen{font-size:30px;line-height:1}
+.fb p{margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--blueink);background:var(--blueink);color:var(--paper);font-weight:700}
+.btn.ghost{background:transparent;color:var(--blueink)}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--soft)}
+.side{display:grid;gap:18px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+.panel h3{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--blueink);border-color:var(--blueink);color:var(--paper)}
+.lab{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+select{width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:2.4em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
+.track{height:12px;background:var(--rule);border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .g{background:var(--blueink)}.track .r{background:var(--red)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.end h2{font-size:clamp(28px,4vw,40px);margin:8px 0}
+.miss{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.miss li{border-left:3px solid var(--red);padding:4px 0 4px 12px}
+.miss b{display:block}
+.miss span{color:var(--blueink);font-weight:600}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sheet::before{left:14px}.sheet-in{padding:18px 16px 22px 30px}.qnum{position:static;width:auto;text-align:left;font-size:16px}}
+</style>
+<main>
+<section class="view wrap" id="v-qcm" aria-label="QCM">
+  <div class="qgrid">
+    <div class="sheet"><div class="sheet-in" id="qbox"></div></div>
+    <aside class="side">
+      <div class="panel">
+        <h3>Nouvelle série</h3>
+        <span class="lab">Parties</span>
+        <div class="chips" id="qParts"></div>
+        <label class="lab" for="qMode">Questions</label>
+        <select id="qMode">
+          <option value="20">Série de 20 au hasard</option>
+          <option value="new">Jamais vues</option>
+          <option value="err">Mes erreurs à revoir</option>
+          <option value="all">Toutes les questions</option>
+        </select>
+        <div class="row"><button class="btn" id="qStart">Lancer</button><span class="hint" id="qPool"></span></div>
+      </div>
+      <div class="panel">
+        <h3>Ta progression</h3>
+        <div class="bars" id="qBars"></div>
+        <div class="legend"><span><i style="background:var(--blueink)"></i>réussies</span><span><i style="background:var(--red)"></i>ratées</span></div>
+        <div class="row"><button class="btn ghost" id="qReset">Remettre à zéro</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.fcwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-height:340px;display:grid;place-items:center;text-align:center;padding:36px 28px;position:relative;cursor:pointer;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.card .side-l{position:absolute;top:14px;left:18px;font-size:13px;color:var(--soft)}
+.card .front{font:800 clamp(28px,4vw,44px)/1.1 Archivo,sans-serif;color:var(--blueink)}
+.card .back{font-size:clamp(18px,2.2vw,22px);line-height:1.45;max-width:36em}
+.card .back b{display:block;font:800 18px Archivo,sans-serif;color:var(--blueink);margin-bottom:10px}
+.fcnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.fcnav .btn.red{background:var(--red);border-color:var(--red)}
+</style>
+<section class="view wrap" id="v-cartes" aria-label="Flashcards">
+  <div class="fcwrap">
+    <div>
+      <div class="card" id="fc" role="button" tabindex="0" aria-label="Retourner la carte"></div>
+      <div class="fcnav">
+        <button class="btn ghost" id="fcPrev">Précédente</button>
+        <button class="btn ghost" id="fcFlip">Retourner</button>
+        <button class="btn red" id="fcNo">À revoir</button>
+        <button class="btn" id="fcYes">Je savais</button>
+      </div>
+      <p class="hint" style="text-align:center">Espace pour retourner, flèches pour naviguer.</p>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h3>Paquet</h3>
+        <label class="lab" for="fcSet">Cartes</label>
+        <select id="fcSet">
+          <option value="all">Tous les auteurs et modèles</option>
+          <option value="todo">Seulement « à revoir » et non vues</option>
+        </select>
+        <div class="row"><button class="btn ghost" id="fcShuffle">Mélanger</button></div>
+        <p class="hint" id="fcCount"></p>
+      </div>
+      <div class="panel">
+        <h3>Comment s'en servir</h3>
+        <p class="hint" style="margin:0">Dis la réponse à voix haute avant de retourner la carte. Une réponse floue compte comme « à revoir ». Repasse le paquet « à revoir » jusqu'à ce qu'il soit vide.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.fhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.fhead h2{font-size:clamp(28px,3.6vw,38px)}
+.search{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);width:min(100%,340px)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.fiche{border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;background:var(--paper)}
+.fiche h3{font-size:20px;margin:6px 0 10px}
+.fiche ul{margin:0;padding-left:18px}
+.fiche li{margin-bottom:6px;font-size:15px}
+.fiche li b{color:var(--blueink)}
+.empty{color:var(--soft);padding:24px 0}
+</style>
+<section class="view wrap" id="v-fiches" aria-label="Fiches">
+  <div class="fhead">
+    <h2>Fiches par chapitre</h2>
+    <div class="chips" id="fParts"></div>
+    <input class="search" id="fSearch" type="search" placeholder="Chercher : Kapferer, élasticité…" aria-label="Chercher dans les fiches">
+  </div>
+  <div class="fgrid" id="fGrid"></div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin-top:18px}
+.tbl th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+.tbl td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top;font-size:15px}
+.tbl td:first-child{font-weight:700;color:var(--blueink)}
+.tbl td:nth-child(2){font-weight:700;color:var(--red)}
+@media(max-width:600px){.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);font-weight:500}}
+</style>
+<section class="view wrap" id="v-pieges" aria-label="Pièges">
+  <h2 style="font-size:clamp(28px,3.6vw,38px)">Les confusions qui coûtent des points</h2>
+  <p style="max-width:62ch;color:var(--soft)">Un QCM teste surtout ta capacité à distinguer des notions proches. Ces paires reviennent partout dans le cours : apprends la colonne de droite.</p>
+  <table class="tbl stack"><thead><tr><th>Ne pas confondre</th><th>avec</th><th>Le moyen de s'en souvenir</th></tr></thead><tbody id="pBody"></tbody></table>
+</section>
+
+<style>
+.plan{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;max-width:820px}
+.plan li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.plan .d{font:800 22px/1.1 Archivo,sans-serif;color:var(--blueink);white-space:nowrap}
+.plan .d small{display:block;font:500 13px Inter,sans-serif;color:var(--soft);margin-top:4px}
+.plan label{display:flex;gap:10px;align-items:flex-start;margin:4px 0;cursor:pointer;min-height:32px}
+.plan input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin-top:2px}
+.plan .today{background:var(--blue2);border-radius:12px;padding-inline:12px}
+@media(max-width:600px){.plan li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="view wrap" id="v-planning" aria-label="Planning">
+  <h2 style="font-size:clamp(28px,3.6vw,38px)">Une semaine, partiel d'analyse financière compris</h2>
+  <p style="max-width:62ch;color:var(--soft)">Peu de marketing jusqu'à lundi pour garder du temps pour l'analyse financière, puis deux gros blocs. Les parties 3 et 4 font deux tiers des slides : ne les sacrifie pas.</p>
+  <ul class="plan" id="plan"></ul>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14px}
+</style>
+<footer class="foot"><div class="wrap">Questions, fiches et cartes rédigées d'après les supports du CM Marketing fondamental (L3 AES). Ta progression reste enregistrée dans ce navigateur uniquement.</div></footer>
+
+<script>
+{
+const PARTS={P1:"Partie 1 · Marketing dans l'organisation",P2:"Partie 2 · Défis et enjeux",P3:"Partie 3 · Stratégie marketing",P4:"Partie 4 · Opérationnalisation"};
+// [partie, chapitre, question, [bonne, fausse, fausse, fausse], explication]
+const Q=[
+["P1","Ch.1 Principes","Selon Peter Drucker (1954), quel est le but du marketing ?",["Rendre la vente superflue","Maximiser les dépenses publicitaires","Écouler les stocks existants","Réduire les coûts de production"],"Connaître le client si bien que le produit se vend de lui-même (The Practice of Management, 1954)."],
+["P1","Ch.1 Principes","La Ford Model T (« any color as long as it's black ») illustre :",["L'orientation production","L'orientation vente","L'orientation marché","L'orientation sociétale"],"On fabrique ce qu'on sait faire, la demande dépasse l'offre (avant 1945)."],
+["P1","Ch.1 Principes","Qui a écrit « Marketing Myopia » (HBR, 1960) ?",["Theodore Levitt","Philip Kotler","E. J. McCarthy","Vance Packard"],"Exemple des chemins de fer américains : ils se pensaient dans le ferroviaire et non dans le transport. Définir son marché par le besoin."],
+["P1","Ch.1 Principes","Les 4P ont été formalisés par :",["McCarthy (1960)","Booms & Bitner (1981)","Kotler (1972)","Porter (1980)"],"Basic Marketing, 1960. Booms & Bitner ajoutent 3P pour les services en 1981."],
+["P1","Ch.1 Principes","Lequel relève du marketing stratégique (horizon 3 à 5 ans) ?",["La segmentation, le ciblage et le positionnement","La politique de prix et les promotions","Le plan média annuel","Le choix du packaging"],"Stratégique : PESTEL, Porter, études, STP, marque. Opérationnel : les 4P, plan annuel (1 an ou moins)."],
+["P1","Ch.1 Principes","Le marketing sociétal (Kotler, 1972) consiste à :",["Satisfaire le client tout en préservant le bien-être de la société","Appliquer le marketing aux partis politiques","Vendre au plus grand nombre au prix le plus bas","Remplacer la publicité par les relations presse"],"Kotler 1972, « What Consumerism Means for Marketers »."],
+["P1","Ch.1 Principes","Dans le triptyque de Kotler & Keller, la fidélisation et la brand equity relèvent de :",["Capturer la valeur","Créer la valeur","Délivrer la valeur","Communiquer la valeur"],"Créer (besoins, offre, prix), délivrer (canaux, logistique, service), capturer (fidélisation, parts de marché, marge, brand equity)."],
+["P1","Ch.1 Principes","Laquelle ne fait PAS partie des 4 conditions du concept marketing (Kotler) ?",["Orientation production de masse","Focalisation sur le client","Coordination inter-fonctionnelle","Orientation résultats à long terme"],"Les 4 : focalisation client, coordination inter-fonctionnelle, orientation concurrents, orientation résultats à long terme."],
+["P1","Ch.1 Principes","Kodak invente le capteur numérique en 1975 mais reste sur l'argentique. C'est l'exemple d'une :",["Orientation produit fatale","Orientation client gagnante","Stratégie de pénétration","Extension de marque ratée"],"Faillite en 2012. Netflix est l'exemple inverse (orientation client)."],
+["P1","Ch.1 Principes","Quel est l'indicateur clé du marketing, par opposition à la vente ?",["La part de marché et la CLV","Le chiffre d'affaires mensuel","Le nombre de devis signés","Le niveau des stocks"],"Vente : court terme, CA, quota. Marketing : moyen-long terme, part de marché, valeur vie client."],
+["P1","Ch.1 Principes","Le « brand management » (chaque marque gérée comme une mini-entreprise) a été inventé par :",["Neil McElroy chez P&G (1931)","Henry Ford (1908)","Bernard Arnault chez LVMH (1987)","Jeff Bezos chez Amazon (1994)"],"Modèle « marketing = BU produit », copié par toute l'industrie."],
+["P1","Ch.1 Principes","Patagonia « Don't Buy This Jacket » (2011) est présenté comme :",["Un cas exemplaire de marketing éthique cohérent avec les valeurs","Un cas de manipulation du consommateur","Un exemple de greenwashing","Un échec commercial"],"Ventes +30 % l'année suivante. À opposer au cas Nestlé et les laits infantiles (manipulation)."],
+["P1","Ch.2 Histoire","Qui dénonce les techniques psychologiques de la publicité dans « The Hidden Persuaders » (1957) ?",["Vance Packard","Ralph Nader","Theodore Levitt","Seth Godin"],"Premier grand débat éthique. Packard écrit aussi « The Waste Makers » (1960)."],
+["P1","Ch.2 Histoire","Kotler & Levy (1969), « Broadening the Concept of Marketing », défendent que :",["Le marketing s'applique aussi aux organisations non marchandes","Le marketing de masse est mort","La marque est un actif financier","Le positionnement se joue dans l'esprit du client"],"Toute organisation qui cherche à influencer un comportement fait du marketing."],
+["P1","Ch.2 Histoire","Ries & Trout (1981) ont popularisé :",["Le positionnement","Les 4P","Le marketing relationnel","Le capital marque"],"Positioning: The Battle for Your Mind. Être premier sur un attribut compte plus qu'être meilleur partout."],
+["P1","Ch.2 Histoire","Lesquelles sont les 3 stratégies génériques de Porter (1980) ?",["Domination par les coûts, différenciation, focalisation","Écrémage, pénétration, alignement","Indifférencié, différencié, concentré","Attaque, défense, contournement"],"Competitive Strategy, 1980, avec les 5 forces concurrentielles."],
+["P1","Ch.2 Histoire","Selon Aaker (1991), le capital marque se compose notamment de :",["Notoriété, associations, qualité perçue, fidélité","Prix, produit, place, promotion","Forces, faiblesses, opportunités, menaces","Intangibilité, hétérogénéité, inséparabilité, périssabilité"],"Managing Brand Equity : la marque est un actif mesurable."],
+["P1","Ch.2 Histoire","Le marketing relationnel (relations durables plutôt que transactions) est attribué à :",["Berry (1983)","McCarthy (1960)","Porter (1980)","Maslow (1954)"],"Ère relationnelle 1995-2005 : CRM, programmes de fidélité. Peppers & Rogers 1993 : le one-to-one."],
+["P1","Ch.2 Histoire","Selon Reichheld (1996), +5 % de rétention client entraîne :",["+25 à 95 % de profits","+5 % de chiffre d'affaires","-10 % de coûts marketing","+50 % de notoriété"],"The Loyalty Effect."],
+["P1","Ch.2 Histoire","L'inbound marketing (HubSpot, 2009) consiste à :",["Attirer plutôt qu'interrompre","Acheter massivement de l'espace TV","Démarcher par téléphone","Baisser les prix pour gagner du volume"],"Blog, SEO, contenu de valeur. Proche du permission marketing de Godin (1999)."],
+["P1","Ch.2 Histoire","Le Marketing 5.0 de Kotler (2021) se résume par :",["« Technology for humanity »","« Le marketing de masse »","« L'offre crée sa propre demande »","« Think different »"],"3.0 (2010) = marketing de la valeur ; 4.0 (2016) = digital et physique ; 5.0 (2021) = IA, data au service de l'humain."],
+["P1","Ch.2 Histoire","Quelle loi dit que « l'offre crée sa propre demande » ?",["La loi de Say (1803)","La loi Hamon (2014)","La loi de Weber-Fechner","La loi Egalim (2018)"],"Contexte de l'économie de production, avant 1945."],
+["P1","Ch.2 Histoire","Quelle leçon générale le cours tire-t-il de l'histoire du marketing ?",["Chaque ère ajoute, elle ne remplace pas","Le digital a remplacé la publicité TV","Les 4P sont obsolètes","Le client perd du pouvoir à chaque décennie"],"Ruptures successives, jamais de table rase. Le client gagne du pouvoir à chaque décennie."],
+["P1","Ch.3 Domaines","Que signifie le P de IHIP (caractéristiques des services) ?",["Périssabilité","Prix","Personnel","Promotion"],"Intangibilité, Hétérogénéité, Inséparabilité, Périssabilité (Parasuraman, Zeithaml & Berry, 1985)."],
+["P1","Ch.3 Domaines","Les 3P ajoutés pour les services par Booms & Bitner (1981) sont :",["People, Process, Physical evidence","Packaging, Positioning, People","Profit, Planet, People","Partnership, Process, Packaging"],"Personnel, processus, environnement physique."],
+["P1","Ch.3 Domaines","En BtoB, la décision d'achat est généralement :",["Collégiale (DMU)","Individuelle et émotionnelle","Impulsive","Familiale"],"Demande dérivée, peu d'acheteurs, cycle long, prix négocié. Modèle DMU : Webster & Wind (1972)."],
+["P1","Ch.3 Domaines","En BtoB, la demande est dite :",["Dérivée","Atomisée","Impulsive","Saisonnière"],"Elle dépend de la demande finale. En BtoC, elle est directe et atomisée."],
+["P1","Ch.3 Domaines","La McBaguette ou le McAloo Tikki illustrent :",["L'adaptation locale (glocal)","La standardisation globale","Le ciblage indifférencié","L'obsolescence programmée"],"À l'inverse, Coca-Cola, Apple et Louis Vuitton standardisent."],
+["P1","Ch.3 Domaines","L'outil de référence pour adapter la communication à une culture est :",["Les 6 dimensions de Hofstede (1980)","La matrice BCG","Le modèle VRIO","La pyramide de Keller"],"Individualisme, distance hiérarchique, aversion à l'incertitude, masculinité, orientation temporelle, indulgence."],
+["P1","Ch.3 Domaines","Quel cas montre que le marketing BtoC peut exister sans publicité massive ?",["Decathlon","Procter & Gamble","Coca-Cola","L'Oréal"],"Marques propres, intégration verticale, prix bas, design fonctionnel."],
+["P1","Ch.3 Domaines","Le Guide Michelin (1900) est cité comme :",["Du marketing de contenu avant l'heure","Un échec d'extension de marque","Un exemple de greenwashing","Une marque caution"],"Donner envie de prendre la route, donc d'user ses pneus."],
+["P1","Ch.3 Domaines","Le yield management répond surtout à quelle caractéristique des services ?",["La périssabilité","L'intangibilité","L'hétérogénéité","L'inséparabilité"],"Un siège d'avion vide ne se stocke pas."],
+["P2","Ch.1 Société","Une allégation « sans CFC » alors que les CFC sont interdits depuis 30 ans est quel péché du greenwashing ?",["La non-pertinence","Le compromis caché","Le mensonge","Le moindre mal"],"7 péchés (TerraChoice, 2010) : compromis caché, absence de preuve, vague, non-pertinence, moindre mal, mensonge, faux labels."],
+["P2","Ch.1 Société","Une cigarette « bio » illustre quel péché du greenwashing ?",["Le moindre mal","L'absence de preuve","Le vague","Les faux labels"],"Présenter comme vert un produit d'une catégorie nocive."],
+["P2","Ch.1 Société","Depuis quelle loi l'obsolescence programmée est-elle un délit en France ?",["La loi Hamon (2014)","La loi Climat et Résilience (2021)","Le RGPD (2018)","La loi Egalim (2018)"],"Elle renforce aussi le droit de rétractation (14 jours)."],
+["P2","Ch.1 Société","Quel texte interdit la publicité pour les énergies fossiles en France ?",["La loi Climat et Résilience (2021)","La loi Hamon (2014)","Le Digital Markets Act (2022)","La loi Lagarde (2010)"],"Elle met aussi fin aux allégations « neutre en carbone » non prouvées."],
+["P2","Ch.1 Société","La sanction maximale prévue par le RGPD est de :",["4 % du CA mondial","1 % du CA national","300 000 €","10 M€ fixes"],"Google a été condamné à 150 M€ par la CNIL (2022) pour les cookies."],
+["P2","Ch.1 Société","Le Digital Markets Act (2022) encadre :",["Les plateformes « gatekeepers » (Google, Meta, Amazon, Apple)","La publicité pour les énergies fossiles","Les soldes et promotions","Le démarchage téléphonique"],"Interopérabilité, limitation du croisement des données."],
+["P2","Ch.1 Société","Pour Baudrillard (« La Société de consommation », 1970), le marketing :",["Crée les besoins au lieu d'y répondre","Répond uniquement à de vrais besoins","Est une science exacte","Doit rendre la vente superflue"],"Critique de la création artificielle de désirs (fast fashion, Shein)."],
+["P2","Ch.1 Société","Interface Carpets (Ray Anderson, Mission Zero) démontre que :",["Durabilité et performance économique sont compatibles","Le greenwashing est rentable à court terme","Le marketing territorial attire les touristes","La publicité TV reste indispensable"],"-96 % d'émissions de CO2, CA stable ou en hausse. Modèle de marketing régénératif."],
+["P2","Ch.1 Société","Dove « Real Beauty » (2004) est cité comme preuve que :",["L'inclusivité peut être économiquement viable","La publicité choc est la plus efficace","Le prix est le premier levier de vente","Le packaging est un vendeur silencieux"],"Ventes de 700 M$ à 4 Md$ entre 2004 et 2014."],
+["P2","Ch.2 Public et associatif","Selon Kotler & Zaltman (1971), le marketing social vise à :",["Bénéficier à la cible et à la société, pas au marketeur","Vendre des produits sur les réseaux sociaux","Augmenter les dons aux ONG","Recruter des bénévoles"],"Ex : Sécurité Routière, #MoisSansTabac."],
+["P2","Ch.2 Public et associatif","« Marketing Places » (1993), qui traite les territoires comme des marques, est de :",["Kotler, Haider & Rein","Kotler & Levy","Ries & Trout","Kim & Mauborgne"],"Ex : I Love New York (1977), I Amsterdam, Pure Michigan."],
+["P2","Ch.2 Public et associatif","Quelle leçon le cours tire-t-il du Ice Bucket Challenge ?",["Le viral pur ne se programme pas","L'entertainment ne marche pas pour les causes","Les célébrités font baisser les dons","Le marketing social doit être moralisateur"],"Deux rééditions beaucoup moins virales."],
+["P2","Ch.2 Public et associatif","Le principal reproche fait aux partenaires d'Octobre Rose est :",["Le « pinkwashing »","Le greenwashing","La fraude fiscale","L'obsolescence programmée"],"Le marketing de cause risque la dilution sans contrôle rigoureux."],
+["P2","Ch.2 Public et associatif","« Start With Why » et la Golden Circle sont de :",["Simon Sinek (2009)","Seth Godin (2003)","Philip Kotler (2021)","Clayton Christensen (1997)"],"Le « pourquoi » précède le « quoi » : leçon du secteur non marchand."],
+["P2","Ch.2 Public et associatif","Pourquoi les I Amsterdam ont-elles été retirées ?",["À cause de l'overtourisme","Pour greenwashing","Après une condamnation RGPD","Faute de visiteurs"],"Le marketing territorial peut produire des effets indésirables."],
+["P2","Ch.3 Entreprises","Selon D'Aveni (« Hypercompetition », 1994) :",["Les avantages concurrentiels ne peuvent être que temporaires","Les barrières à l'entrée sont infranchissables","Le leader garde toujours sa place","La concurrence diminue avec le digital"],"Globalisation, cycles courts, entrants hors secteur, plateformes, transparence des prix."],
+["P2","Ch.3 Entreprises","Le modèle AIDA, base du funnel linéaire, date de :",["1898 (E. St. Elmo Lewis)","1961 (Colley)","2009 (McKinsey)","1954 (Maslow)"],"Attention, Intérêt, Désir, Action."],
+["P2","Ch.3 Entreprises","Le « Consumer Decision Journey » de McKinsey (2009) montre que le parcours d'achat est :",["Non linéaire","Strictement linéaire","Toujours en magasin","Décidé par le vendeur"],"Le funnel est mort : le client touche 6 à 8 canaux avant d'acheter."],
+["P2","Ch.3 Entreprises","ROPO signifie :",["Research Online, Purchase Offline","Return On Product Offer","Retargeting On Paid Online","Reach Over Paid Outlets"],"52 % des achats en GMS."],
+["P2","Ch.3 Entreprises","« Les marchés sont des conversations » vient de :",["The Cluetrain Manifesto (1999)","Marketing Myopia (1960)","The Hidden Persuaders (1957)","Positioning (1981)"],"Le consommateur devient acteur : avis, influence, co-création, boycott."],
+["P2","Ch.3 Entreprises","Netflix contre Blockbuster illustre surtout :",["La disruption (Christensen, 1997)","La distribution exclusive","L'effet Veblen","Le marketing territorial"],"Créer un terrain différent au lieu de battre l'existant sur son terrain."],
+["P2","Ch.3 Entreprises","Le « permission marketing » de Seth Godin (1999) consiste à :",["Demander l'accord avant de communiquer","Obtenir l'autorisation de l'État pour faire de la pub","Faire valider la pub par l'ARPP","Payer les influenceurs"],"L'attention consentie est bien plus efficace que l'attention forcée."],
+["P2","Ch.3 Entreprises","Avec la fin des cookies tiers, quel type de données devient prioritaire ?",["Les données first-party","Les données achetées à des tiers","Les données des concurrents","Les données démographiques de l'INSEE"],"Collecte directe : CRM, programmes de fidélité, enquêtes."],
+["P2","Ch.3 Entreprises","Cambridge Analytica (2018) a exploité les données de combien de profils Facebook ?",["87 millions","8,7 millions","870 000","870 millions"],"Ciblage d'électeurs (Brexit, Trump 2016) sans consentement."],
+["P2","Ch.4 Métiers","Le profil « T-shaped » désigne :",["Une expertise profonde plus une large culture marketing","Un spécialiste sans culture générale","Un généraliste sans expertise","Un profil 100 % technique"],"Tendance des années 2020, avec la montée du CXO."],
+["P2","Ch.4 Métiers","Lequel n'est PAS un des 5 principes éthiques de l'AMA (2004) ?",["Maximiser la part de marché","Ne pas nuire","Être honnête","Respecter la vie privée"],"Ne pas nuire, être honnête, agir dans l'équité, respecter la vie privée, être citoyen responsable."],
+["P2","Ch.4 Métiers","Un article de presse obtenu sans payer est du :",["Earned media","Paid media","Owned media","Trade marketing"],"Earned (presse, buzz), owned (blog, site, podcast), paid (publicité)."],
+["P2","Ch.4 Métiers","Le CMO traditionnel évolue vers :",["Chief Growth Officer ou Chief Experience Officer","Directeur financier","Responsable logistique","Directeur juridique"],"Dans la tech, 30 % des entreprises ont supprimé le titre de CMO entre 2017 et 2022."],
+["P3","Ch.1 Analyse du marché","À quel niveau de stratégie s'appliquent les stratégies génériques de Porter ?",["Business (DAS)","Corporate (groupe)","Opérationnel","Fonctionnel RH"],"Corporate : quels DAS ? Business : comment se différencier ? Marketing : qui cibler, comment se positionner ?"],
+["P3","Ch.1 Analyse du marché","Pour Evian, les jus de fruits et l'eau du robinet forment le :",["Marché de substitution","Marché principal","Marché complémentaire","Marché générique"],"Principal : eaux plates en bouteille. Complémentaire : carafes, SodaStream. Générique : boissons, hydratation."],
+["P3","Ch.1 Analyse du marché","Pour Evian, les carafes et les machines SodaStream relèvent du :",["Marché complémentaire","Marché de substitution","Marché principal","Marché pertinent"],"Produits dont la consommation est liée."],
+["P3","Ch.1 Analyse du marché","Le marché de référence est :",["L'ensemble des produits substituables satisfaisant le même besoin","Le sous-segment que l'entreprise choisit d'adresser","Le lieu de rencontre de l'offre et de la demande","Le marché du leader"],"Ex : marché de la mobilité plutôt que de l'automobile. Le marché pertinent, lui, est le sous-segment choisi."],
+["P3","Ch.1 Analyse du marché","Dans un PESTEL, le vieillissement de la population relève du facteur :",["Socioculturel","Économique","Environnemental","Légal"],"S : démographie, modes de vie, valeurs (silver economy)."],
+["P3","Ch.1 Analyse du marché","Dans un PESTEL, le RGPD relève du facteur :",["Légal","Politique","Technologique","Socioculturel"],"L : droit de la concurrence, protection du consommateur, propriété intellectuelle, RGPD."],
+["P3","Ch.1 Analyse du marché","Laquelle n'est PAS une des 5 forces de Porter ?",["Le pouvoir de l'État","La menace des nouveaux entrants","Le pouvoir de négociation des clients","La menace des produits de substitution"],"Rivalité, nouveaux entrants, fournisseurs, clients, substituts."],
+["P3","Ch.1 Analyse du marché","La dépendance d'Apple envers TSMC pour ses puces illustre :",["Le pouvoir de négociation des fournisseurs","La menace des substituts","La rivalité entre concurrents","La menace des nouveaux entrants"],"Concentration des fournisseurs, unicité des inputs."],
+["P3","Ch.1 Analyse du marché","La visioconférence face aux voyages d'affaires d'Air France illustre :",["La menace des produits de substitution","Le pouvoir des clients","Les barrières à l'entrée","Le pouvoir des fournisseurs"],"Un produit d'un autre secteur remplit la même fonction."],
+["P3","Ch.1 Analyse du marché","Dans le modèle VRIO (Barney, 1991), le I signifie :",["Inimitable","Innovant","Intangible","International"],"Valuable, Rare, Inimitable, Organized. Ancré dans la Resource-Based View."],
+["P3","Ch.1 Analyse du marché","Dans un SWOT, l'arrivée d'un concurrent low-cost est :",["Une menace","Une faiblesse","Une opportunité","Une force"],"Externe et négatif. Les forces et faiblesses sont internes."],
+["P3","Ch.1 Analyse du marché","Un focus group de 6 à 10 personnes est une étude :",["Qualitative","Quantitative","Documentaire","Expérimentale"],"Qualitatif : comprendre, explorer (entretiens, ethnographie, netnographie). Quantitatif : mesurer (sondages, 1 000 personnes min.)."],
+["P3","Ch.1 Analyse du marché","La netnographie (Kozinets, 2010) consiste à :",["Analyser les conversations en ligne","Observer les clients chez eux","Sonder 1 000 personnes en ligne","Mesurer l'audience TV"],"Méthode qualitative."],
+["P3","Ch.1 Analyse du marché","Quel est l'ordre de la démarche diagnostique du cours ?",["PESTEL, Porter, VRIO, SWOT, SCP","SWOT, PESTEL, SCP, Porter, VRIO","SCP, SWOT, VRIO, Porter, PESTEL","VRIO, SCP, PESTEL, SWOT, Porter"],"Macro-environnement, secteur, ressources internes, synthèse, décision."],
+["P3","Ch.2 Consommateur","Le modèle EKB (Engel, Kollat & Blackwell, 1968) compte combien d'étapes ?",["5","3","4","7"],"Reconnaissance du besoin, recherche d'information, évaluation des alternatives, décision, comportement post-achat."],
+["P3","Ch.2 Consommateur","La dissonance cognitive (Festinger, 1957) intervient :",["Après l'achat","Lors de la reconnaissance du besoin","Pendant la recherche d'information","Avant toute exposition publicitaire"],"Le doute post-achat."],
+["P3","Ch.2 Consommateur","Selon Zaltman (2003), quelle part des décisions d'achat est inconsciente ?",["95 %","50 %","20 %","5 %"],"Base du cours sur les biais et les sciences comportementales."],
+["P3","Ch.2 Consommateur","Dans la pyramide de Maslow, une montre de luxe répond surtout au besoin :",["D'estime","De sécurité","Physiologique","D'appartenance"],"Ordre : physiologiques, sécurité, appartenance, estime, accomplissement."],
+["P3","Ch.2 Consommateur","« J'achète ce produit parce que ça me fait plaisir » est une motivation :",["Hédonique","Utilitaire","Rationnelle","Fonctionnelle"],"Hirschman & Holbrook (1982). Le luxe active l'hédonique, les médicaments l'utilitaire."],
+["P3","Ch.2 Consommateur","La consommation ostentatoire est un concept de :",["Veblen (1899)","Bourdieu (1979)","Maslow (1954)","Festinger (1957)"],"Bourdieu (La Distinction) : le goût est socialement construit."],
+["P3","Ch.2 Consommateur","Un militant écologiste qui hésite à acheter un SUV ressent un risque :",["Psychologique","Physique","Financier","Fonctionnel"],"Incohérence avec son image de soi. 6 risques de Bauer (1960) : fonctionnel, financier, social, psychologique, physique, perte de temps."],
+["P3","Ch.2 Consommateur","Craindre d'acheter une « marque de vieux » relève du risque :",["Social","Psychologique","Fonctionnel","Financier"],"Ce qu'en penseront les autres."],
+["P3","Ch.2 Consommateur","« J'envisage d'acheter un Samsung » correspond à la composante :",["Conative","Cognitive","Affective","Perceptive"],"Cognitive = croyances, affective = sentiments, conative = intention."],
+["P3","Ch.2 Consommateur","Se souvenir surtout de ce qui confirme ses opinions est :",["La rétention sélective","L'attention sélective","La distorsion sélective","La dissonance cognitive"],"Attention : on perçoit ce qui nous intéresse. Distorsion : on interprète selon ses croyances."],
+["P3","Ch.2 Consommateur","Les stars et influenceurs auxquels on veut ressembler forment des groupes :",["Aspirationnels","D'appartenance","De dissociation","Primaires"],"Dissociation : ceux dont on veut se démarquer."],
+["P3","Ch.2 Consommateur","« Plus que 3 en stock » exploite :",["Le biais de rareté","L'effet d'ancrage","L'effet de dotation","L'aversion à la perte"],"Cialdini (1984), comme la preuve sociale."],
+["P3","Ch.2 Consommateur","L'essai gratuit de 30 jours qui rend l'abandon difficile exploite :",["L'effet de dotation","Le biais de rareté","La preuve sociale","Le prix brisé"],"On survalue ce qu'on possède déjà."],
+["P3","Ch.2 Consommateur","« Ne ratez pas votre réduction » plutôt que « Profitez de votre réduction » exploite :",["L'aversion à la perte","L'effet d'ancrage","La preuve sociale","Le nudge"],"Perdre fait environ 2 fois plus mal que gagner fait plaisir (Kahneman)."],
+["P3","Ch.2 Consommateur","Le « nudge » a été théorisé par :",["Thaler & Sunstein (2008)","Kahneman & Tversky (1979)","Cialdini (1984)","Ariely (2008)"],"Architecture de choix qui oriente sans contraindre."],
+["P3","Ch.2 Consommateur","VALS est une segmentation :",["Psychographique en 8 profils","Géographique en 5 zones","Démographique par âge","Comportementale RFM"],"Values, Attitudes, Lifestyles (SRI International)."],
+["P3","Ch.3 Segmentation","Le modèle RFM appartient aux critères de segmentation :",["Comportementaux","Sociodémographiques","Géographiques","Psychographiques"],"Recency, Frequency, Monetary : très prédictif."],
+["P3","Ch.3 Segmentation","Quelle famille de critères est facile à mesurer mais peu prédictive ?",["Sociodémographique","Comportementale","Psychographique","Aucune"],"Les psychographiques sont pertinents mais difficiles à mesurer."],
+["P3","Ch.3 Segmentation","Les éleveurs de rennes en Laponie : quelle condition de segmentation pose problème ?",["Accessible","Mesurable","Différenciable","Substantiel"],"5 conditions (MASDA) : mesurable, accessible, substantiel, différenciable, actionnable."],
+["P3","Ch.3 Segmentation","Apple ne vise pas les très bas revenus : quelle condition n'est pas remplie ?",["Actionnable","Mesurable","Accessible","Substantiel"],"Pas cohérent avec son modèle ni ses ressources."],
+["P3","Ch.3 Segmentation","Un segment qui réagit comme les autres aux actions marketing n'est pas :",["Différenciable","Mesurable","Substantiel","Accessible"],"Sinon la segmentation est inutile."],
+["P3","Ch.3 Segmentation","Coca-Cola Classic, même recette partout, pratique un ciblage :",["Indifférencié","Différencié","Concentré","Personnalisé"],"Marketing de masse, économies d'échelle."],
+["P3","Ch.3 Segmentation","L'Oréal (Garnier, L'Oréal Paris, Lancôme…) pratique un ciblage :",["Différencié","Indifférencié","Concentré","Personnalisé"],"Une offre par segment."],
+["P3","Ch.3 Segmentation","Decathlon Nabaiji (uniquement la natation) illustre un ciblage :",["Concentré","Différencié","Indifférencié","Personnalisé"],"Marketing de niche : expertise, mais vulnérabilité."],
+["P3","Ch.3 Segmentation","Netflix, Amazon et Spotify pratiquent un ciblage :",["Personnalisé (segment de 1)","Indifférencié","Concentré","Différencié"],"Marketing one-to-one grâce à la data."],
+["P3","Ch.3 Segmentation","Le persona a été formalisé par :",["Cooper (1999)","Smith (1956)","Godin (2018)","Osterwalder (2014)"],"Un individu fictif concret qui donne un visage au segment."],
+["P3","Ch.3 Segmentation","Qui a introduit la notion de segmentation de marché (1956) ?",["Wendell Smith","Philip Kotler","Michael Porter","Peter Drucker"],"« Product Differentiation and Market Segmentation »."],
+["P3","Ch.4 Positionnement","Selon Kotler & Keller, la valeur perçue est :",["Bénéfices perçus moins coûts perçus","Prix moins coût de revient","Chiffre d'affaires moins charges","Qualité multipliée par prix"],"Trois leviers : augmenter les bénéfices, réduire les coûts, améliorer le ratio."],
+["P3","Ch.4 Positionnement","Dans le Value Proposition Canvas, les « pains » du client répondent aux :",["Pain relievers","Gain creators","Jobs to be done","Products & services"],"Osterwalder et al. (2014). Gains : gain creators. Jobs : products & services."],
+["P3","Ch.4 Positionnement","Selon Ries & Trout, le positionnement est :",["Ce qu'on fait dans l'esprit du prospect","Ce qu'on fait au produit","Un résultat qui s'impose","Le prix de vente"],"Le positionnement est une politique, pas un résultat."],
+["P3","Ch.4 Positionnement","Les 3 sommets du triangle d'or du positionnement sont :",["Attentes des consommateurs, atouts du produit, positionnement des concurrents","Prix, produit, distribution","Forces, faiblesses, menaces","Notoriété, image, fidélité"],"Ce que la cible veut, ce qu'on sait faire mieux, les places déjà prises."],
+["P3","Ch.4 Positionnement","Volvo « For Life » (la sécurité) est un positionnement :",["Par attribut produit","Par bénéfice consommateur","Par valeurs","Par utilisateur"],"Autres exemples : Dyson sans sac, Red Bull énergie."],
+["P3","Ch.4 Positionnement","Danone Activia, « aide votre transit en 14 jours », est un positionnement :",["Par bénéfice consommateur","Par attribut produit","Par utilisateur","Par valeurs"],"Le client achète un résultat."],
+["P3","Ch.4 Positionnement","Apple « Think Different » (pour les rebelles créatifs) est un positionnement :",["Par utilisateur","Par attribut produit","Par bénéfice","Par prix"],"La marque s'associe à un type d'utilisateur aspirationnel."],
+["P3","Ch.4 Positionnement","Les points de similarité servent surtout :",["L'identification (choix de la catégorie)","La différenciation","La fixation du prix","Le repositionnement"],"Deux dimensions : identification (points de similarité) et différenciation (points de différence)."],
+["P3","Ch.4 Positionnement","Les 3 conditions d'un bon positionnement sont :",["Crédible, distinctif, durable","Simple, rapide, bon marché","Mesurable, accessible, substantiel","Valuable, rare, inimitable"],"On ne peut pas positionner Dacia sur le prestige."],
+["P3","Ch.4 Positionnement","Une carte perceptuelle sert à :",["Visualiser les positions des marques dans l'esprit des consommateurs","Calculer le seuil de rentabilité","Classer les produits selon la croissance","Mesurer l'élasticité-prix"],"Repérer les zones vides (Blue Ocean, Kim & Mauborgne 2005)."],
+["P3","Ch.4 Positionnement","Old Spice (2010) et Burberry (années 2000) sont deux cas de :",["Repositionnement","Extension de marque ratée","Distribution exclusive","Ciblage indifférencié"],"Old Spice : +125 % de ventes en un mois. Le repositionnement prend 3 à 7 ans en moyenne."],
+["P3","Ch.5 Marque","Dans la pyramide CBBE de Keller (2001), la base est :",["La saillance","La résonance","Les jugements","L'imagerie"],"Saillance, performance et imagerie, jugements et sentiments, résonance au sommet."],
+["P3","Ch.5 Marque","Le prisme d'identité de marque compte 6 facettes. Il est de :",["Kapferer (1991)","Aaker (1991)","Keller (2001)","Barney (1991)"],"Physique, personnalité, culture, relation, reflet, mentalisation."],
+["P3","Ch.5 Marque","Dans le prisme de Kapferer, « ce que le client se dit de lui-même en achetant » est :",["La mentalisation","Le reflet","La relation","La culture"],"Le reflet est l'image du client que la marque projette."],
+["P3","Ch.5 Marque","Dans le prisme de Kapferer, l'image du client que la marque projette est :",["Le reflet","La mentalisation","La personnalité","Le physique"],"Reflet = côté émetteur vers l'extérieur ; mentalisation = intériorisation."],
+["P3","Ch.5 Marque","Unilever (Dove, Axe, Lipton, sans afficher Unilever) pratique une architecture de :",["Marque produit","Marque ombrelle","Marque caution","Marque groupe visible"],"Échec isolé, mais coût de lancement élevé."],
+["P3","Ch.5 Marque","Yamaha (motos, pianos, guitares) est un exemple de :",["Marque ombrelle","Marque produit","Marque caution","Marque d'attaque"],"Transfert de notoriété, risque de dilution."],
+["P3","Ch.5 Marque","« KitKat by Nestlé » est un exemple de :",["Marque caution","Marque ombrelle","Marque produit","Marque groupe"],"La grande marque cautionne sans fusionner les images."],
+["P3","Ch.5 Marque","LVMH, inconnue du grand public contrairement à Dior ou LV, est une :",["Marque groupe (corporate)","Marque ombrelle","Marque caution","Marque d'appel"],"Connue des investisseurs et partenaires seulement."],
+["P3","Ch.5 Marque","Lexus chez Toyota joue le rôle de :",["Marque de prestige","Marque d'appel","Vache à lait","Marque d'attaque"],"Elle apporte renommée et crédibilité au portefeuille."],
+["P3","Ch.5 Marque","Le parfum Harley-Davidson (1994) est un exemple :",["D'extension de marque ratée","De repositionnement réussi","De marque caution","De co-branding"],"Trop loin de l'ADN de la marque, comme les sous-vêtements BIC."],
+["P3","Ch.5 Marque","Dans le storytelling de marque, le héros est :",["Le client","La marque","Le fondateur","Le concurrent"],"La marque est le guide (Yoda, pas Luke)."],
+["P3","Ch.5 Marque","Tylenol (Johnson & Johnson, 1982) est la référence en matière de :",["Gestion de crise de marque","Extension de marque","Marketing d'influence","Yield management"],"Retrait immédiat de 31 M de boîtes, transparence. 95 % des parts de marché retrouvées en un an."],
+["P4","Intro 4P","Dans les 4P, « Place » désigne :",["La distribution","La position dans les rayons uniquement","Le positionnement","Le lieu de production"],"Activités et intermédiaires qui rendent le produit accessible."],
+["P4","Ch.1 Offre","AppleCare, le Genius Bar et iCloud relèvent de quel niveau du produit ?",["Le produit augmenté","Le bénéfice fondamental","Le produit réel","Le produit générique"],"3 niveaux (Kotler, 1967). La différenciation durable se joue au niveau augmenté."],
+["P4","Ch.1 Offre","La qualité, les fonctionnalités, le design, la marque et le packaging forment :",["Le produit réel","Le produit augmenté","Le bénéfice fondamental","Le produit potentiel"],"Ce qu'on compare en fiche technique."],
+["P4","Ch.1 Offre","« Je veux montrer à mes invités que j'ai du goût » est un job :",["Social","Fonctionnel","Émotionnel","Financier"],"Jobs to be done (Christensen, 2016) : fonctionnel, émotionnel, social."],
+["P4","Ch.1 Offre","Le packaging comme « vendeur silencieux » est une formule de :",["Pilditch (1961)","Levitt (1960)","Kotler (1967)","Zeithaml (1988)"],"78 % des achats en GMS sont décidés en rayon."],
+["P4","Ch.1 Offre","Le carton et la palette de transport sont un emballage :",["Tertiaire","Primaire","Secondaire","Quaternaire"],"Primaire : contact direct. Secondaire : regroupe, présente en rayon. Tertiaire : transport."],
+["P4","Ch.1 Offre","L'impulsion à l'achat est une fonction du packaging :",["De communication","Technique","Logistique","Juridique"],"Technique : protéger, transporter, stocker, commodité."],
+["P4","Ch.1 Offre","Le cycle de vie du produit (4 phases) a été formalisé par :",["Levitt (1965)","Henderson (1970)","Rogers (1962)","Dean (1950)"],"Lancement, croissance, maturité, déclin."],
+["P4","Ch.1 Offre","En phase de maturité, l'objectif marketing est :",["Défendre la part de marché et fidéliser","Créer la notoriété et faire essayer","Rentabiliser et désinvestir","Éduquer le marché"],"Promotions fréquentes, distribution intensive maximale, pub d'image."],
+["P4","Ch.1 Offre","En phase de lancement, la distribution est plutôt :",["Sélective et limitée","Intensive maximale","Réduite aux circuits rentables","Exclusivement en GMS"],"Là où achètent les innovateurs."],
+["P4","Ch.1 Offre","Les innovateurs représentent quelle part des consommateurs (Rogers) ?",["2,5 %","13,5 %","34 %","16 %"],"Early adopters 13,5 %, majorité précoce 34 %, majorité tardive 34 %, retardataires 16 %."],
+["P4","Ch.1 Offre","Gillette lance Venus pour les femmes (1999). Quelle stratégie de relance ?",["Extension vers un nouveau segment","Extension géographique","Nouveaux usages","Repositionnement"],"Cinq leviers : amélioration, nouveaux segments, nouveaux usages, extension géographique, repositionnement."],
+["P4","Ch.1 Offre","La largeur d'une gamme correspond au :",["Nombre de familles de produits","Nombre de références par famille","Nombre total de références","Lien logique entre les lignes"],"Profondeur : références par famille. Longueur : total. Cohérence : lien logique."],
+["P4","Ch.1 Offre","Toyota qui crée Lexus est une extension de gamme :",["Vers le haut","Vers le bas","Horizontale","Une contraction"],"Vers le bas : Mercedes Classe A."],
+["P4","Ch.1 Offre","Steve Jobs réduit la gamme Apple de 40 à 4 produits (1997-2001). C'est :",["Une contraction de gamme","Une extension horizontale","Une extension vers le bas","Un repositionnement"],"Éliminer ce qui brouille l'image, se concentrer sur les best-sellers."],
+["P4","Ch.1 Offre","Dans la matrice BCG, une forte part de marché sur un marché à faible croissance est :",["Une vache à lait","Une étoile","Un dilemme","Un poids mort"],"Elle génère le cash qui finance étoiles et dilemmes (Henderson, 1970)."],
+["P4","Ch.1 Offre","Dans la matrice BCG, une faible part de marché sur un marché en forte croissance est :",["Un dilemme","Une vache à lait","Une étoile","Un poids mort"],"Investir ou abandonner ? Ex : Toyota Mirai."],
+["P4","Ch.1 Offre","Le score SERVQUAL se calcule ainsi :",["Perception moins attente","Attente moins perception","Promoteurs moins détracteurs","Bénéfices moins coûts"],"5 dimensions : tangibles, fiabilité, réactivité, assurance, empathie (Parasuraman et al., 1988)."],
+["P4","Ch.1 Offre","Laquelle n'est PAS une dimension de SERVQUAL ?",["Rentabilité","Fiabilité","Empathie","Réactivité"],"Tangibles, fiabilité, réactivité, assurance, empathie."],
+["P4","Ch.1 Offre","Rolls-Royce « Power by the Hour » illustre :",["L'économie de la fonctionnalité","La distribution exclusive","Le prix d'écrémage","Le marketing territorial"],"Vendre l'usage, pas l'objet (Vandermerwe & Rada, 1988). Michelin vend des kilomètres."],
+["P4","Ch.1 Offre","Les attractions de Disneyland relèvent de quelle dimension de l'expérience (Pine & Gilmore) ?",["L'évasion","L'éducation","L'esthétique","Le divertissement"],"Client immergé et actif. Divertissement : passif ; éducation : apprend ; esthétique : immergé passif."],
+["P4","Ch.1 Offre","Les ateliers « Today at Apple » relèvent de quelle dimension de l'expérience ?",["L'éducation","L'évasion","L'esthétique","Le divertissement"],"Le client apprend, son niveau de compétence augmente."],
+["P4","Ch.1 Offre","Comment se calcule le NPS ?",["% de promoteurs (9-10) moins % de détracteurs (0-6)","% de satisfaits moins % d'insatisfaits","Moyenne des notes sur 10","% de promoteurs plus % de passifs"],"Les passifs (7-8) ne comptent pas. Score de -100 à +100."],
+["P4","Ch.1 Offre","Pour le CES (Customer Effort Score) :",["Plus le score est bas, mieux c'est","Plus le score est haut, mieux c'est","Il mesure la recommandation","Il va de -100 à +100"],"Il mesure l'effort fourni par le client, de 1 à 7."],
+["P4","Ch.2 Prix","Pourquoi le prix est-il une variable à part dans le mix ?",["C'est la seule qui génère des revenus","C'est la seule qui ne coûte rien à changer","C'est la seule réglementée","C'est la seule visible du client"],"Produit, distribution et communication sont des coûts."],
+["P4","Ch.2 Prix","Parmi les 3 déterminants du prix, lequel fixe le plafond ?",["La valeur perçue","Les coûts","La concurrence","La réglementation"],"Coûts = plancher, valeur perçue = plafond, concurrence = prix de référence."],
+["P4","Ch.2 Prix","Une demande est élastique quand :",["|e| > 1","|e| < 1","e = 0","e = 1 exactement"],"Une petite hausse de prix fait fortement baisser la demande."],
+["P4","Ch.2 Prix","Si e = -2 et que le prix augmente de 10 %, la demande :",["Baisse de 20 %","Baisse de 2 %","Augmente de 20 %","Baisse de 10 %"],"e = variation de la quantité / variation du prix."],
+["P4","Ch.2 Prix","L'effet Veblen se caractérise par :",["Une élasticité positive : la demande monte avec le prix","Une demande totalement inélastique","Une élasticité égale à -1","Une baisse de demande quand le prix baisse de 1 €"],"Biens ostentatoires : Hermès, grands vins."],
+["P4","Ch.2 Prix","Le seuil de rentabilité en unités se calcule ainsi :",["Coûts fixes / marge sur coût variable unitaire","Coûts variables / prix","Prix - coût variable","Chiffre d'affaires / coûts fixes"],"MCV = prix - coût variable unitaire."],
+["P4","Ch.2 Prix","Coûts fixes 60 000 €, prix 10 €, coût variable unitaire 6 €. Seuil de rentabilité ?",["15 000 unités","6 000 unités","10 000 unités","60 000 unités"],"MCV = 10 - 6 = 4 € ; 60 000 / 4 = 15 000 unités."],
+["P4","Ch.2 Prix","Fixer le prix en fonction de ce que le client est prêt à payer, c'est :",["Le value-based pricing","Le cost-plus pricing","Le competitive pricing","Le prix prédateur"],"Exemple : Michelin Solutions. 80 % des entreprises font pourtant du cost-plus."],
+["P4","Ch.2 Prix","Free Mobile à 19,99 € en 2012 est une stratégie :",["De pénétration","D'écrémage","D'alignement","De prix prédateur"],"Prix bas pour gagner vite des parts de marché (3,7 M clients en 6 mois)."],
+["P4","Ch.2 Prix","La stratégie d'écrémage a été formalisée par :",["Dean (1950)","Marshall (1890)","Simon (1989)","Zeithaml (1988)"],"Prix élevé au lancement pour les innovateurs peu sensibles au prix, puis baisses progressives."],
+["P4","Ch.2 Prix","Afficher le « prix d'avant » barré à côté du prix promo exploite :",["L'effet d'ancrage","La loi de Weber-Fechner","Le prix brisé","L'effet Veblen"],"Le premier prix vu sert de référence."],
+["P4","Ch.2 Prix","Selon la loi de Weber-Fechner, sur un produit cher il vaut mieux exprimer une remise :",["En pourcentage","En euros","En nombre de produits offerts","Sans chiffre"],"La perception d'un écart dépend du niveau de départ : % pour les prix élevés, € pour les prix bas."],
+["P4","Ch.2 Prix","Laquelle n'est PAS une condition du yield management ?",["Un coût marginal élevé","Une capacité fixe et périssable","Une demande variable et anticipable","Une segmentation de la demande"],"Il faut au contraire un coût variable marginal faible."],
+["P4","Ch.2 Prix","En France, la liberté des prix découle de :",["L'ordonnance du 1er décembre 1986","La loi Hamon (2014)","La loi Egalim (2018)","Le RGPD (2018)"],"Encadrée par l'interdiction de revente à perte, des prix prédateurs et des ententes."],
+["P4","Ch.2 Prix","Selon la directive Omnibus, en cas de promotion il faut afficher :",["Le prix le plus bas des 30 jours précédents","Le prix de revient","Le prix du concurrent","Le prix conseillé du fabricant"],"Pour lutter contre les faux prix de référence."],
+["P4","Ch.2 Prix","Les lessiviers condamnés en 2011 l'ont été pour :",["Entente sur les prix","Prix prédateurs","Revente à perte","Publicité mensongère"],"361 M€ d'amende."],
+["P4","Ch.3 Distribution","Vendre à l'unité ce que l'industriel vend par palettes est la fonction :",["De fractionnement","De stockage","D'assortiment","De financement"],"Elle résout un décalage quantitatif. 6 fonctions : transport, stockage, fractionnement, assortiment, promotion, financement."],
+["P4","Ch.3 Distribution","Un canal court comporte :",["Un seul intermédiaire","Aucun intermédiaire","Au moins deux intermédiaires","Seulement des marketplaces"],"Direct : 0 intermédiaire. Long : grossiste et détaillant."],
+["P4","Ch.3 Distribution","Le canal long offre surtout :",["Une couverture maximale mais peu de contrôle","Un contrôle total de l'image","Les marges les plus élevées","Des données client propriétaires"],"Modèle dominant en GMS alimentaire."],
+["P4","Ch.3 Distribution","Les Apple Premium Resellers (formation obligatoire, normes Apple) relèvent d'une distribution :",["Sélective","Intensive","Exclusive","De masse"],"Réseau limité choisi sur critères."],
+["P4","Ch.3 Distribution","Hermès (boutiques en propre uniquement) et Rolex pratiquent une distribution :",["Exclusive","Sélective","Intensive","Long"],"Un seul distributeur par zone, contrôle maximal."],
+["P4","Ch.3 Distribution","Evian, Coca-Cola et Bic pratiquent une distribution :",["Intensive","Sélective","Exclusive","Directe"],"Présence maximale : produits d'achat fréquent et faible implication."],
+["P4","Ch.3 Distribution","La DN (distribution numérique) mesure :",["Le % de points de vente qui référencent le produit","Le CA réalisé en ligne","Le nombre de clics vers le site","La part du digital dans le budget"],"La DV pondère par le CA de la catégorie."],
+["P4","Ch.3 Distribution","Le modèle de Lidl repose notamment sur :",["Environ 1 500 à 2 000 références et 85 % de MDD","25 000 références et des marques nationales","Une distribution exclusive","Des magasins en centre-ville"],"Coûts réduits, puis montée en qualité."],
+["P4","Ch.3 Distribution","Plusieurs canaux qui fonctionnent sans lien entre eux, c'est le :",["Multicanal","Cross-canal","Omnicanal","Monocanal"],"Cross-canal : canaux liés (stock commun, click and collect). Omnicanal : expérience 100 % intégrée."],
+["P4","Ch.3 Distribution","Le trade marketing est :",["Un marketing BtoB dirigé vers les distributeurs","La publicité TV en prime time","Le marketing des matières premières","La vente directe au consommateur"],"Category management, merchandising, partage des données."],
+["P4","Ch.3 Distribution","Une promotion « sell-in » est dirigée vers :",["Le distributeur","Le consommateur final","Les salariés","Les actionnaires"],"Sell-out : vers le consommateur final."],
+["P4","Ch.3 Distribution","Le DTC (Direct-to-Consumer) désigne :",["Une marque qui vend directement au consommateur","Une marketplace","Un grossiste en cash and carry","Une centrale d'achat"],"Ex : Veja, Sézane, Tesla. Marge supérieure, données first-party."],
+["P4","Ch.4 Communication","« Who says What in Which channel to Whom with What effect ? » est de :",["Lasswell (1948)","Shannon & Weaver (1949)","Colley (1961)","Lewis (1898)"],"Shannon & Weaver : émetteur, codage, message, canal, décodage, récepteur, feedback."],
+["P4","Ch.4 Communication","« Faire aimer » correspond aux effets :",["Affectifs","Cognitifs","Conatifs","Comportementaux"],"Cognitif = faire savoir, affectif = faire aimer, conatif = faire agir."],
+["P4","Ch.4 Communication","Le taux de conversion mesure des effets :",["Conatifs","Cognitifs","Affectifs","Perceptifs"],"Passage à l'acte."],
+["P4","Ch.4 Communication","DAGMAR (Colley, 1961) impose :",["Des objectifs de communication mesurables","Une publicité TV obligatoire","Un budget égal à celui des concurrents","Le recours aux influenceurs"],"Defining Advertising Goals for Measured Advertising Results : objectifs SMART."],
+["P4","Ch.4 Communication","Lequel n'est PAS un élément de la copy strategy ?",["Le plan de financement","L'insight consommateur","La promesse","Les preuves"],"Insight, promesse, preuves, bénéfice, ton, contraintes."],
+["P4","Ch.4 Communication","50 % de la cible touchée 4 fois en moyenne donne :",["200 GRP","54 GRP","400 GRP","12,5 GRP"],"GRP = couverture × répétition."],
+["P4","Ch.4 Communication","Le SEO, par rapport au SEA, c'est :",["Le référencement naturel, résultats lents mais durables","La publicité payante aux enchères","Les bannières display","Le marketing par email"],"SEA : Google Ads, enchères, résultats immédiats."],
+["P4","Ch.4 Communication","Les micro-influenceurs ont :",["10 000 à 100 000 abonnés et un fort engagement","Plus d'un million d'abonnés","Moins de 1 000 abonnés","Aucune obligation de mention #sponsorisé"],"Engagement 3 à 8 %, ROI élevé."],
+["P4","Ch.4 Communication","La loi du 9 juin 2023 sur l'influence impose notamment :",["Un contrat écrit et la mention des filtres ou de l'IA","Une licence d'État pour les influenceurs","L'interdiction de toute publicité sur Instagram","Un plafond de 10 000 abonnés"],"Interdiction de la promo chirurgie esthétique et crypto, amendes jusqu'à 300 000 €."],
+["P4","Ch.4 Communication","Quel type de média est le plus crédible mais le moins prévisible ?",["Earned media","Paid media","Owned media","Display"],"Il échappe au contrôle de la marque."],
+["P4","Ch.4 Communication","Le modèle d'attribution « last-click » :",["Surestime le SEA et l'email, sous-estime la TV","Donne le même poids à chaque canal","Attribue tout au premier contact","Utilise l'IA"],"First-click surestime SEO et affichage ; data-driven = IA, juste mais opaque."],
+["P4","Ch.4 Communication","L'IMC (Integrated Marketing Communications) a été définie par :",["Schultz, Tannenbaum & Lauterborn (1992)","Shannon & Weaver (1949)","Booms & Bitner (1981)","Kotler & Levy (1969)"],"Tous les messages liés pour un message cohérent."],
+["P4","Ch.4 Communication","Red Bull Media House est un exemple de :",["Brand content","Marketing direct","Trade marketing","PLV"],"La marque devient éditeur, le produit est secondaire."],
+["P4","Ch.4 Communication","Une tête de gondole est un outil de :",["PLV (publicité sur le lieu de vente)","SEA","Relations presse","Marketing direct"],"L'ILV, elle, est la signalétique fonctionnelle (prix, composition)."],
+["P4","Ch.4 Communication","Burger King « Whopper Detour » (2018) est un exemple de :",["Street / guerrilla marketing","Publicité TV classique","Distribution exclusive","Prix d'écrémage"],"Whopper à 1 centime près d'un McDonald's. Cannes Grand Prix 2019."]
+];
+
+const CARDS=[
+["Drucker (1954)","The Practice of Management : le but du marketing est de rendre la vente superflue. Une entreprise n'a que deux fonctions : marketing et innovation."],
+["Levitt (1960)","Marketing Myopia : définir son marché par le besoin, pas par le produit (chemins de fer)."],
+["Levitt (1965)","Le cycle de vie du produit : lancement, croissance, maturité, déclin."],
+["Levitt (1983)","The Globalization of Markets : standardisation mondiale."],
+["McCarthy (1960)","Les 4P : Product, Price, Place, Promotion."],
+["Booms & Bitner (1981)","Les 7P des services : + People, Process, Physical evidence."],
+["Parasuraman, Zeithaml & Berry (1985)","IHIP : Intangibilité, Hétérogénéité, Inséparabilité, Périssabilité."],
+["SERVQUAL (1988)","Qualité de service : tangibles, fiabilité, réactivité, assurance, empathie. Score = perception − attente."],
+["Kotler (1967)","Les 3 niveaux du produit : bénéfice fondamental, produit réel, produit augmenté."],
+["Kotler & Levy (1969)","Broadening the Concept of Marketing : le marketing s'applique aux organisations non marchandes."],
+["Kotler & Zaltman (1971)","Social Marketing : changer les comportements au bénéfice de la cible et de la société."],
+["Kotler (1972)","Marketing sociétal : satisfaire le client en préservant le bien-être de la société."],
+["Kotler 3.0, 4.0, 5.0","2010 marketing de la valeur ; 2016 digital + physique, communautés ; 2021 « technology for humanity »."],
+["Packard (1957, 1960)","The Hidden Persuaders (techniques psychologiques de la pub) ; The Waste Makers (création de désirs)."],
+["Maslow (1954)","Pyramide : physiologiques, sécurité, appartenance, estime, accomplissement."],
+["Ries & Trout (1981)","Positioning : le positionnement se fait dans l'esprit du prospect."],
+["Porter (1980)","5 forces (rivalité, entrants, fournisseurs, clients, substituts) + 3 stratégies génériques (coûts, différenciation, focalisation)."],
+["Aaker (1991)","Brand equity : notoriété, qualité perçue, associations, fidélité, autres actifs (brevets…)."],
+["Keller (2001)","Pyramide CBBE : saillance, performance/imagerie, jugements/sentiments, résonance."],
+["Kapferer (1991)","Prisme d'identité : physique, personnalité, culture, relation, reflet, mentalisation."],
+["Barney (1991)","Resource-Based View et VRIO : Valuable, Rare, Inimitable, Organized."],
+["Berry (1983)","Marketing relationnel : relations durables plutôt que transactions."],
+["Peppers & Rogers (1993)","The One to One Future : traiter différemment des clients différents."],
+["Reichheld (1996, 2003)","The Loyalty Effect : +5 % de rétention = +25 à 95 % de profits. Puis le NPS."],
+["Godin (1999, 2003, 2018)","Permission Marketing ; Purple Cow (être remarquable) ; This Is Marketing (choisir pour qui on n'est pas)."],
+["Halligan & Shah (2009)","Inbound marketing (HubSpot) : attirer plutôt qu'interrompre."],
+["Webster & Wind (1972)","La DMU (Decision Making Unit) en BtoB."],
+["Hofstede (1980)","6 dimensions culturelles : individualisme, distance hiérarchique, incertitude, masculinité, orientation temporelle, indulgence."],
+["Baudrillard (1970)","La Société de consommation : le marketing crée les besoins."],
+["TerraChoice (2010)","Les 7 péchés du greenwashing."],
+["D'Aveni (1994)","Hypercompetition : les avantages concurrentiels sont temporaires."],
+["Christensen (1997, 2016)","The Innovator's Dilemma (disruption) ; Jobs to be done."],
+["Cluetrain Manifesto (1999)","« Les marchés sont des conversations. »"],
+["Davenport & Beck (2001)","L'économie de l'attention."],
+["Lewis (1898)","AIDA : Attention, Intérêt, Désir, Action."],
+["Colley (1961)","DAGMAR : objectifs de communication mesurables (SMART)."],
+["McKinsey (2009)","Consumer Decision Journey : parcours d'achat non linéaire."],
+["Engel, Kollat & Blackwell (1968)","Modèle EKB : 5 étapes de la décision d'achat."],
+["Festinger (1957)","Dissonance cognitive : le doute post-achat."],
+["Bauer (1960)","Risques perçus : fonctionnel, financier, social, psychologique, physique, perte de temps."],
+["Hirschman & Holbrook (1982)","Motivations hédoniques vs utilitaires."],
+["Veblen (1899) et Bourdieu (1979)","Consommation ostentatoire ; La Distinction (le goût est socialement construit)."],
+["Zaltman (2003)","95 % des décisions d'achat sont inconscientes."],
+["Kahneman (2011)","Thinking, Fast and Slow : système 1, aversion à la perte."],
+["Cialdini (1984)","Influence : rareté, preuve sociale."],
+["Thaler & Sunstein (2008)","Nudge : architecture de choix."],
+["Smith (1956)","Product Differentiation and Market Segmentation."],
+["Cooper (1999)","Le persona."],
+["Osterwalder et al. (2014)","Value Proposition Canvas : jobs, pains, gains / produits, pain relievers, gain creators."],
+["Zeithaml (1988)","Valeur perçue = bénéfices − coûts perçus ; le prix est un signal de qualité."],
+["Kim & Mauborgne (2005)","Blue Ocean Strategy : les zones vides de la carte perceptuelle."],
+["Henderson (1970)","Matrice BCG : étoiles, vaches à lait, dilemmes, poids morts."],
+["Dean (1950)","Stratégies de prix de lancement : écrémage et pénétration."],
+["Marshall (1890)","L'élasticité-prix de la demande."],
+["Rogers (1962)","Diffusion des innovations : innovateurs 2,5 %, early adopters 13,5 %…"],
+["Pine & Gilmore (1998)","Économie de l'expérience : divertissement, éducation, évasion, esthétique."],
+["Pilditch (1961)","Le packaging, « vendeur silencieux »."],
+["Vandermerwe & Rada (1988)","La servicisation : vendre l'usage plutôt que l'objet."],
+["Shannon & Weaver (1949)","Modèle de communication : émetteur, codage, canal, décodage, récepteur, feedback, bruits."],
+["Lasswell (1948)","Qui dit quoi, par quel canal, à qui, avec quel effet ?"],
+["Schultz et al. (1992)","IMC : communication marketing intégrée."],
+["Kotler, Haider & Rein (1993)","Marketing Places : les territoires comme des marques."],
+["Sinek (2009)","Start With Why : la Golden Circle."],
+["Wells & Gubar (1966)","Cycle de vie familial : célibataire, jeune couple, famille avec enfants, nid vide."]
+];
+
+const FICHES=[
+["P1","Ch.1 · Objectifs et principes",["Définitions : <b>AMA 2017</b> (créer, communiquer, délivrer, échanger de la valeur), <b>Kotler & Keller</b>, <b>Drucker 1954</b> (rendre la vente superflue), <b>ADETEM</b>.","Mythes : marketing ≠ publicité, ≠ manipulation, ≠ vente, ≠ réservé aux grandes marques.","3 orientations : <b>production</b> (Ford T), <b>vente</b> (on vend ce qu'on produit), <b>marché</b> (on produit ce que le client veut).","Concept marketing, 4 conditions : focalisation client, coordination inter-fonctionnelle, orientation concurrents, résultats long terme.","Triptyque : <b>créer, délivrer, capturer</b> la valeur.","Orientation produit vs client : Kodak (échec) vs Netflix (succès). <b>Levitt 1960</b>.","Vente (court terme, CA) vs marketing (long terme, part de marché, CLV).","Place dans l'organisation : département, culture (Amazon), BU produit (P&G, McElroy 1931), intégré au produit digital.","Stratégique (3-5 ans : PESTEL, STP, marque) vs opérationnel (1 an : 4P de <b>McCarthy 1960</b>).","Éthique : marketing sociétal (<b>Kotler 1972</b>), Nestlé laits infantiles (manipulation), Patagonia « Don't Buy This Jacket » (2011). Principes : vérité, transparence, responsabilité."]],
+["P1","Ch.2 · Histoire du marketing",["Avant 1945 : production, loi de Say, taylorisme, Ford T, Bibendum (1898).","1950-60 : AMA (1948), Maslow et Drucker (1954), <b>Packard 1957</b>, <b>4P 1960</b>, <b>Marketing Myopia 1960</b>, TV.","Années 1970 : choc pétrolier, consumérisme (Nader 1965), <b>Kotler & Levy 1969</b>, <b>Kotler & Zaltman 1971</b>, Toyota qualité.","1980-90 : <b>Ries & Trout 1981</b>, <b>Porter 1980</b>, <b>Aaker 1991</b>, LVMH (1987), Benetton.","1990-2000 : relationnel (<b>Berry 1983</b>, <b>Peppers & Rogers 1993</b>, <b>Reichheld 1996</b>), CRM, Amazon 1994.","Années 2000 : Google AdWords, Godin, Web 2.0, iPhone 2007, inbound 2009.","Années 2010 : data, personnalisation, Netflix, Airbnb, Kotler 3.0 et 4.0.","Années 2020 : responsable, post-Covid, RGPD, Kotler 5.0 (2021), brand activism.","Leçons : le marketing suit les ruptures ; chaque ère ajoute ; le client gagne du pouvoir ; tension performance / éthique."]],
+["P1","Ch.3 · Domaines et métiers",["9 champs : BtoC, BtoB, services, digital, territorial, social, culturel, international, interne.","BtoC : volume, brand equity, GMS, packaging (5e P). P&G, Danone, Decathlon.","Services : <b>IHIP</b> (1985) et <b>7P</b> (Booms & Bitner 1981).","BtoB : demande dérivée, peu d'acheteurs (Pareto), <b>DMU</b> (Webster & Wind 1972), cycle long, prix négocié. Michelin.","Digital : SEO, SEA, social ads, content, email (ROI 36:1), data.","International : standardisation (Coca, Apple) vs adaptation glocal (McDonald's). <b>Hofstede</b> : 6 dimensions.","Métiers : stratégie et marque, digital, communication, commercial et trade. Profil <b>T-shaped</b>, CXO."]],
+["P2","Ch.1 · Société et environnement",["Trois crises : environnementale, sociale, de confiance.","Accusations : obsolescence programmée (délit, <b>loi Hamon 2014</b>), création de désirs (<b>Baudrillard 1970</b>), hyperconsommation, fast fashion.","Cadre : <b>loi Climat et Résilience 2021</b> (pub fossiles interdite), <b>RGPD 2018</b> (4 % du CA), <b>DMA 2022</b>, ARPP et JDP.","<b>7 péchés du greenwashing</b> (TerraChoice 2010). Condamnés : EDF, H&M Conscious, VW Dieselgate.","Inégalités : représentation (Dove Real Beauty 2004), prix comme barrière, Nike Kaepernick.","Contre-mouvements : Adbusters, Amis de la Terre, Extinction Rebellion, anti-pub, Vinted.","Marketing régénératif : Interface (Mission Zero), Patagonia, Veja, Camif, Levi's. Limite : rare, dur à mettre à l'échelle."]],
+["P2","Ch.2 · Public et associatif",["<b>Kotler & Levy 1969</b> : légitimité du marketing non marchand. Kotler & Lee (2007).","Public : France Travail, La Poste, Santé Publique France, SNCF, Armée de Terre.","Territorial : <b>Kotler, Haider & Rein 1993</b>. I Love NY (1977), I Amsterdam (overtourisme), Pure Michigan.","Culturel : double clientèle (publics et mécènes), mission sociale, Louvre.","Associatif : MSF, Croix-Rouge, WWF Earth Hour, Restos du Cœur.","Social : <b>Kotler & Zaltman 1971</b>. Sécurité Routière « Samuel », #MoisSansTabac.","Contraintes budgétaires, éthiques (pas de com 6 mois avant une élection), politiques.","Leçons : la mission prime, la contrainte force l'innovation, le long terme, la confiance (Sinek 2009)."]],
+["P2","Ch.3 · Défis pour les entreprises",["Hyperconcurrence (<b>D'Aveni 1994</b>) : globalisation, cycles courts, entrants hors secteur, plateformes, transparence des prix.","Parcours d'achat : <b>AIDA</b> (1898) linéaire vs <b>McKinsey 2009</b> non linéaire. ROPO, dark social, attribution multi-touch.","Data : opportunités (personnalisation, ROI) vs risques (Cambridge Analytica, biais, vie privée). First-party data.","Consommateur acteur (<b>Cluetrain 1999</b>) : avis, influence, co-création (LEGO Ideas), boycott/buycott.","Économie de l'attention (<b>Davenport & Beck 2001</b>) : brand content, formats courts, permission marketing.","Disruption (<b>Christensen 1997</b>) : Netflix, Airbnb, Uber, Dollar Shave Club, Doctolib, Shein.","Durabilité : réduction d'impact, économie circulaire, certifications (B Corp).","5 mutations : du linéaire au complexe, de la masse à l'individu, de la transaction à la conversation, de l'attention achetée à méritée, du court au long terme."]],
+["P2","Ch.4 · Métiers",["4 forces : digitalisation, data-centrisme, IA, responsabilité accrue.","Nouveaux métiers : growth hacker, data analyst, SEO/SEA, social media, influence, CRM.","Métiers en mutation : CMO vers CGO/CXO ; paid, owned et earned media.","5 principes éthiques <b>AMA 2004</b> : ne pas nuire, honnêteté, équité, vie privée, citoyenneté.","Synthèse : profil T-shaped ; l'IA augmente sans remplacer ; l'éthique devient un critère RH."]],
+["P3","Ch.1 · Analyse du marché",["Niveaux : corporate (DAS), business (Porter), marketing (SCP). Ex : LVMH, Louis Vuitton.","Marché économique, de référence (besoin), pertinent (choisi). Périmètres Evian : principal, substitution, complémentaire, générique.","<b>PESTEL</b> : politique, économique, socioculturel, technologique, environnemental, légal.","<b>5 forces de Porter</b> : rivalité, nouveaux entrants, fournisseurs, clients, substituts.","<b>VRIO</b> (Barney 1991). Ressources tangibles, intangibles, humaines.","<b>SWOT</b> : interne (forces, faiblesses) × externe (opportunités, menaces).","Études quantitatives (mesurer) vs qualitatives (comprendre : focus group, entretiens, ethnographie, netnographie).","Veille concurrentielle, client, réglementaire, technologique.","Démarche : PESTEL → Porter → VRIO → SWOT → SCP."]],
+["P3","Ch.2 · Comportement du consommateur",["4 questions : qui achète, pourquoi, comment, ce qui influence.","<b>EKB 1968</b> : besoin, information, évaluation, décision, post-achat (dissonance, <b>Festinger 1957</b>).","Motivations : <b>Maslow</b>, hédonique vs utilitaire (<b>Hirschman & Holbrook 1982</b>), sociales (<b>Veblen</b>, <b>Bourdieu</b>).","<b>6 risques perçus</b> (Bauer 1960) : fonctionnel, financier, social, psychologique, physique, temps.","Perception sélective : attention, distorsion, rétention. Attitude : cognitive, affective, conative.","VALS (8 profils), implication (faible/forte), expertise.","Groupes : appartenance, aspirationnels, dissociation. Famille : rôles, cycle de vie (Wells & Gubar). Culture : Hofstede.","Biais : ancrage, rareté, preuve sociale, aversion à la perte, dotation, nudge (<b>Kahneman</b>, <b>Cialdini</b>, <b>Thaler & Sunstein</b>)."]],
+["P3","Ch.3 · Segmentation et ciblage",["Pourquoi : marchés hétérogènes, ressources limitées, personnalisation. <b>SCP</b>.","Définition : découper le marché en sous-ensembles homogènes, significatifs et accessibles.","Critères : sociodémographiques, géographiques, comportementaux (RFM), psychographiques (VALS).","5 conditions <b>MASDA</b> : mesurable, accessible, substantiel, différenciable, actionnable.","Persona (<b>Cooper 1999</b>) : Clara, 32 ans.","Évaluer un segment : taille, croissance, rentabilité, risque, concurrents.","4 stratégies : <b>indifférencié</b> (Coca), <b>différencié</b> (L'Oréal), <b>concentré</b> (Nabaiji), <b>personnalisé</b> (Netflix).","Digital : lookalike, retargeting ; limites RGPD, biais, ad-blockers. Éthique : publics vulnérables, Cambridge Analytica."]],
+["P3","Ch.4 · Valeur et positionnement",["Valeur perçue = <b>bénéfices perçus − coûts perçus</b>.","<b>Value Proposition Canvas</b> (Osterwalder 2014) : jobs, pains, gains ↔ produits, pain relievers, gain creators (Nespresso).","Positionnement : choix stratégique pour une position <b>crédible, attractive et différente</b> dans l'esprit (<b>Ries & Trout</b>). C'est une politique, pas un résultat.","<b>Triangle d'or</b> : attentes, atouts, concurrents.","4 axes : attribut (Volvo), bénéfice (Activia), valeurs (Patagonia), utilisateur (Apple).","2 dimensions : identification (catégorie, points de similarité) et différenciation (points de différence).","Carte perceptuelle, zones vides (Blue Ocean).","Voulu ≠ perçu. Repositionnement : Burberry, Old Spice. 3 à 7 ans.","Template : Pour [cible] qui [besoin], [marque] est [catégorie] qui [bénéfice], contrairement à [concurrence]. Bon positionnement : crédible, distinctif, durable."]],
+["P3","Ch.5 · Stratégie de marque",["Définition AMA : nom, signe, symbole qui identifie et différencie. Contrat implicite, actif financier, système de sens.","Rôles pour le client (identifier, mémoriser) et l'entreprise (protection légale, actif, barrières à l'entrée).","<b>Aaker 1991</b> (5 dimensions) et <b>Keller 2001</b> (pyramide CBBE).","<b>Prisme de Kapferer</b> : physique, personnalité, culture, relation, reflet, mentalisation (Hermès).","Architectures : produit (Unilever), ombrelle (Yamaha), caution (Nestlé), groupe (LVMH).","Portefeuille : marques d'attaque, d'appel, vaches à lait, de prestige (Lexus).","Extensions réussies (Apple, Virgin, BIC stylos) vs ratées (Harley parfum, BIC sous-vêtements).","Storytelling : héros = client, ennemi, transformation, authenticité.","Dans le temps : cohérence, refresh, crise (Tylenol 1982), résilience (VW)."]],
+["P4","Ch.1 · Offre, services, expérience",["Chaîne : stratégie → positionnement → proposition de valeur → offre → mix 4P.","<b>3 niveaux</b> (Kotler 1967) : bénéfice fondamental, produit réel, produit augmenté.","Jobs : fonctionnel, émotionnel, social (Christensen).","Packaging (<b>Pilditch 1961</b>) : primaire, secondaire, tertiaire ; fonctions technique et communication.","Éco-conception, labels (Triman, EU Ecolabel, FSC, B Corp), 4 niveaux RSE.","<b>CVP</b> (Levitt 1965) : lancement, croissance, maturité, déclin. Relances : amélioration, segments, usages, géographie, repositionnement.","Gamme : largeur, profondeur, cohérence, longueur. Extensions haut, bas, horizontale, contraction.","<b>BCG</b> (Henderson 1970) : étoiles, vaches à lait, dilemmes, poids morts.","Services : IHIP, 7P, <b>SERVQUAL</b>. Économie de la fonctionnalité, abonnement (SaaS, freemium…).","Expérience (<b>Pine & Gilmore 1998</b>) : divertissement, éducation, évasion, esthétique. NPS, CES, CSAT."]],
+["P4","Ch.2 · Prix",["Seule variable qui génère des revenus ; levier rapide ; signal de positionnement (<b>Zeithaml 1988</b>).","3 déterminants : coûts (plancher), valeur perçue (plafond), concurrence (référence).","Élasticité (<b>Marshall</b>) : |e| > 1 élastique, |e| < 1 inélastique, effet Veblen e > 0.","Seuil de rentabilité = <b>CF / MCV</b> ; en € = CF / taux de MCV.","Méthodes : cost-plus, value-based, competitive.","Lancement (<b>Dean 1950</b>) : écrémage (Zoé) vs pénétration (Free Mobile).","Psychologie : prix brisé, ancrage, Weber-Fechner, sentiment de justice.","Yield management : capacité fixe et périssable, demande variable, réservation, coût marginal faible, segmentation.","Cadre légal : liberté (1986), revente à perte, promotions, prix prédateurs, ententes, Omnibus (prix le plus bas sur 30 jours)."]],
+["P4","Ch.3 · Distribution",["Enjeux : accessibilité, positionnement, difficile à imiter, en révolution.","6 fonctions : transport, stockage, fractionnement, assortiment, promotion, financement.","Acteurs : grossistes, centrales d'achat, GMS, spécialistes, e-commerce, marketplaces, DTC.","Canaux : direct (0 intermédiaire), court (1), long (2 et plus).","Choix : cohérence avec le positionnement, couverture, contrôle, coût, relation client.","<b>Intensive</b> (Coca, Evian : DN, DV), <b>sélective</b> (Apple Premium Resellers), <b>exclusive</b> (Hermès, Rolex, franchise).","Formats physiques : hyper, super, hard discount (Lidl), proximité, spécialisé, grand magasin.","E-commerce : pure player, click & mortar, marketplace, DTC, social commerce. Amazon (flywheel, Prime, AWS).","Omnicanal : mono → multi → cross → omni. Click & collect, stock unifié, ship from store.","Trade marketing, négociations annuelles (Egalim), sell-in/sell-out. Durabilité : circuits courts, seconde main."]],
+["P4","Ch.4 · Communication",["Modèles : <b>Shannon & Weaver 1949</b>, <b>Lasswell 1948</b>. Effets cognitifs (savoir), affectifs (aimer), conatifs (agir).","<b>AIDA</b> (Lewis 1898) et <b>DAGMAR</b> (Colley 1961, objectifs SMART).","Stratégie en 6 étapes : situation, objectifs, cible, message, canaux, budget et mesure.","Copy strategy : insight, promesse, preuves, bénéfice, ton, contraintes (Dove).","TV : GRP = couverture × répétition. Médias hors TV : affichage, presse, radio, cinéma.","Digital : SEO (naturel) vs SEA (payant) ; display, social ads, retargeting.","Réseaux sociaux, content vs brand content (Red Bull, Guide Michelin).","Influence : méga, macro, micro, nano. Loi du 9 juin 2023.","RP, événementiel, promotions, marketing direct, PLV/ILV, guerrilla.","Mesure : KPIs par objectif ; attribution last-click, first-click, data-driven, linéaire.","IMC (<b>Schultz 1992</b>), paid + owned + earned, communication responsable (ARPP, DGCCRF)."]]
+];
+
+const PIEGES=[
+["Levitt 1960","Levitt 1965 / 1983","1960 Marketing Myopia (le besoin), 1965 cycle de vie du produit, 1983 mondialisation des marchés."],
+["Kotler & Levy 1969","Kotler & Zaltman 1971 / Kotler 1972","1969 « élargir » au non marchand ; 1971 marketing social (changer des comportements) ; 1972 marketing sociétal (bien-être de la société)."],
+["4P (McCarthy 1960)","7P (Booms & Bitner 1981)","Les 3P ajoutés concernent les services : People, Process, Physical evidence."],
+["IHIP (1985)","SERVQUAL (1988)","Mêmes auteurs. IHIP = ce qu'est un service ; SERVQUAL = comment mesurer sa qualité (5 dimensions)."],
+["Aaker (1991)","Keller (2001) / Kapferer (1991)","Aaker = composantes du capital marque ; Keller = pyramide de la saillance à la résonance ; Kapferer = prisme d'identité à 6 facettes."],
+["Reflet","Mentalisation","Reflet = l'image du client que la marque montre ; mentalisation = ce que le client se dit de lui-même."],
+["Marque ombrelle","Marque caution","Ombrelle : un seul nom sur tout (Yamaha). Caution : la grande marque signe à côté d'une sous-marque (KitKat by Nestlé)."],
+["Marché de référence","Marché pertinent","Référence = tous les substituts du même besoin ; pertinent = le morceau que l'entreprise choisit."],
+["Marché de substitution","Marché complémentaire","Substitution = remplace (jus vs eau) ; complémentaire = s'utilise avec (carafe, SodaStream)."],
+["Ciblage concentré","Ciblage différencié","Concentré = un seul segment (Nabaiji) ; différencié = une offre par segment (L'Oréal)."],
+["Distribution sélective","Distribution exclusive","Sélective = plusieurs revendeurs choisis sur critères ; exclusive = un seul par zone."],
+["Canal court","Canal direct","Direct = 0 intermédiaire ; court = 1 ; long = 2 ou plus."],
+["Écrémage","Pénétration","Écrémage = prix haut puis baisse (innovation) ; pénétration = prix bas pour gagner du volume (Free Mobile)."],
+["Demande élastique","Demande inélastique","|e| > 1 : très sensible au prix. |e| < 1 : peu sensible (tabac, médicaments). Veblen : e > 0."],
+["Vache à lait","Étoile","Les deux ont une forte part de marché ; l'étoile est sur un marché en forte croissance, la vache sur un marché mûr."],
+["Effets cognitifs","Affectifs / conatifs","Savoir → aimer → agir. Notoriété = cognitif, préférence = affectif, achat ou clic = conatif."],
+["AIDA (Lewis 1898)","DAGMAR (Colley 1961)","AIDA = étapes de l'effet publicitaire ; DAGMAR = fixer des objectifs mesurables."],
+["Attention sélective","Distorsion / rétention","Attention = ce qu'on remarque ; distorsion = comment on l'interprète ; rétention = ce qu'on retient."],
+["Risque social","Risque psychologique","Social = le regard des autres ; psychologique = la cohérence avec son image de soi."],
+["NPS","CES / CSAT","NPS = recommandation (promoteurs − détracteurs) ; CES = effort (bas = bien) ; CSAT = satisfaction ponctuelle."],
+["Sell-in","Sell-out","Sell-in = vers le distributeur ; sell-out = vers le consommateur final."],
+["Multicanal","Cross-canal / omnicanal","Multi = canaux séparés ; cross = canaux liés ; omni = expérience entièrement intégrée."]
+];
+
+const PLAN=[
+["2026-12-09","mer. 9","45 min",["Lire la Partie 1 (diapos de synthèse d'abord)","QCM Partie 1, puis revoir les erreurs"]],
+["2026-12-10","jeu. 10","45 min",["Survoler la Partie 2 (beaucoup d'exemples, peu de modèles)","QCM Partie 2"]],
+["2026-12-11","ven. 11","1 h",["Partie 3, ch. 1-2 : diagnostic et consommateur","Flashcards auteurs, paquet complet"]],
+["2026-12-12","sam. 12","1 h",["Partie 3, ch. 3-5 : segmentation, positionnement, marque","QCM Partie 3"]],
+["2026-12-13","dim. 13","30 min",["Priorité à l'analyse financière","Flashcards « à revoir » seulement"]],
+["2026-12-14","lun. 14","2 h",["Après le partiel d'analyse financière : Partie 4, ch. 1-2 (offre, prix)","Refaire le calcul du seuil de rentabilité"]],
+["2026-12-15","mar. 15","3 h",["Partie 4, ch. 3-4 (distribution, communication)","QCM « toutes les questions », puis « mes erreurs »","Relire l'onglet Pièges"]],
+["2026-12-16","mer. 16","",["Partiel : relire les Pièges le matin, rien de nouveau"]]
+];
+
+// ---------- storage ----------
+const KEY="mkt-rev-v1";
+let S={q:{},c:{},p:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={q:o.q||{},c:o.c||{},p:o.p||{}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const QS=Q.map((x,i)=>({id:"q"+i,p:x[0],ch:x[1],t:x[2],o:x[3],e:x[4]}));
+
+// ---------- header ----------
+function header(){
+  const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const d=Math.round((new Date(2026,11,16)-t)/864e5);
+  $("kDays").textContent=d>0?"J-"+d:d===0?"Jour J":"Fini";
+  const v=Object.values(S.q);const seen=v.length;const ok=v.filter(x=>x.last).length;
+  $("kSeen").textContent=seen+" / "+QS.length;
+  $("kRate").textContent=seen?Math.round(ok/seen*100)+" %":"–";
+}
+
+// ---------- QCM ----------
+let parts=new Set(["P1","P2","P3","P4"]),run=null;
+function partChips(el,set,cb){
+  el.innerHTML=Object.keys(PARTS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${set.has(k)}" title="${PARTS[k]}">${k.replace("P","Partie ")}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;if(set.has(k)&&set.size>1)set.delete(k);else set.add(k);b.setAttribute("aria-pressed",set.has(k));el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",set.has(c.dataset.k)));cb()};
+}
+function pool(){
+  const m=$("qMode").value;let a=QS.filter(q=>parts.has(q.p));
+  if(m==="new")a=a.filter(q=>!S.q[q.id]);
+  if(m==="err")a=a.filter(q=>S.q[q.id]&&!S.q[q.id].last);
+  a=shuf(a);if(m==="20")a=a.slice(0,20);return a;
+}
+function poolHint(){const n=pool().length;$("qPool").textContent=n+" question"+(n>1?"s":"")}
+function start(){
+  const list=pool();
+  if(!list.length){$("qbox").innerHTML=`<h2 style="font-size:28px;margin:8px 0">Rien à réviser ici</h2><p>Aucune question ne correspond à ce choix. ${$("qMode").value==="err"?"Tu n'as aucune erreur en attente dans ces parties : bien joué.":"Change de parties ou de type de série."}</p>`;return}
+  run={list,i:0,score:0,miss:[]};show();
+}
+function show(){
+  const q=run.list[run.i];q.sh=shuf(q.o.map((t,k)=>({t,good:k===0})));
+  $("qbox").innerHTML=`<div class="qnum">${run.i+1}</div>
+  <div class="qmeta"><span class="tag">${PARTS[q.p].split(" · ")[0]} · ${q.ch}</span><span>Question ${run.i+1} sur ${run.list.length} · ${run.score} juste${run.score>1?"s":""}</span></div>
+  <p class="qtext">${q.t}</p>
+  <div class="opts">${q.sh.map((o,k)=>`<button class="opt" data-k="${k}"><span class="bub">${"ABCD"[k]}</span><span>${o.t}</span></button>`).join("")}</div>
+  <div class="fb" id="fb"></div>
+  <div class="row"><button class="btn" id="qNext" disabled>${run.i+1<run.list.length?"Question suivante":"Voir mon score"}</button><span class="hint">Touches 1 à 4 pour répondre, Entrée pour continuer</span></div>`;
+  $("qbox").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(b)answer(+b.dataset.k)};
+  $("qNext").onclick=next;
+}
+function answer(k){
+  const q=run.list[run.i];if(q.done)return;q.done=1;
+  const good=q.sh[k].good;const btns=[...$("qbox").querySelectorAll(".opt")];
+  btns.forEach((b,i)=>{b.disabled=true;if(q.sh[i].good)b.classList.add("ok")});
+  if(!good){btns[k].classList.add("ko");run.miss.push(q)}else run.score++;
+  const r=S.q[q.id]||{n:0,ok:0};r.n++;if(good)r.ok++;r.last=good?1:0;S.q[q.id]=r;save();
+  const fb=$("fb");fb.className="fb on";
+  fb.innerHTML=`<span class="pen">${good?["Bien !","Très bien","Exact"][run.i%3]:["À revoir","Non, attention","Raté"][run.i%3]}</span><p>${q.e}</p>`;
+  $("qNext").disabled=false;$("qNext").focus();header();bars();
+}
+function next(){
+  run.list[run.i].done=0;run.i++;
+  if(run.i<run.list.length){show();return}
+  const n=run.list.length,pc=Math.round(run.score/n*100);
+  $("qbox").innerHTML=`<div class="end"><span class="pen" style="font-size:34px">${pc>=80?"Excellent travail":pc>=50?"C'est en bonne voie":"On s'accroche"}</span>
+  <h2>${run.score} / ${n} · ${pc} %</h2>
+  <p style="color:var(--soft)">${run.miss.length?"Les questions ratées sont gardées dans « Mes erreurs à revoir ».":"Aucune erreur sur cette série."}</p>
+  <div class="row"><button class="btn" id="qAgain">Nouvelle série</button>${run.miss.length?'<button class="btn ghost" id="qErr">Refaire mes erreurs</button>':""}</div>
+  <ul class="miss">${run.miss.map(q=>`<li><b>${q.t}</b><span>${q.o[0]}</span></li>`).join("")}</ul></div>`;
+  run.list.forEach(q=>q.done=0);
+  $("qAgain").onclick=start;
+  if($("qErr"))$("qErr").onclick=()=>{$("qMode").value="err";poolHint();start()};
+}
+function bars(){
+  $("qBars").innerHTML=Object.keys(PARTS).map(k=>{
+    const qs=QS.filter(q=>q.p===k),n=qs.length;let g=0,r=0;
+    qs.forEach(q=>{const s=S.q[q.id];if(s){s.last?g++:r++}});
+    return `<div class="bar"><span>${k}</span><div class="track" title="${PARTS[k]}"><i class="g" style="width:${g/n*100}%"></i><i class="r" style="width:${r/n*100}%"></i></div><em>${g}/${n}</em></div>`}).join("");
+}
+partChips($("qParts"),parts,poolHint);
+$("qMode").onchange=poolHint;$("qStart").onclick=start;
+$("qReset").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.q={};save();header();bars();poolHint();b.textContent="Remettre à zéro";delete b.dataset.c}else{b.dataset.c=1;b.textContent="Confirmer la remise à zéro"}};
+
+// ---------- Flashcards ----------
+let deck=[],ci=0,flipped=false;
+function buildDeck(){
+  const all=CARDS.map((c,i)=>({id:"c"+i,f:c[0],b:c[1]}));
+  deck=$("fcSet").value==="todo"?all.filter(c=>S.c[c.id]!==1):all;ci=0;flipped=false;card();
+}
+function card(){
+  const known=CARDS.filter((c,i)=>S.c["c"+i]===1).length;
+  $("fcCount").textContent=`${known} carte${known>1?"s":""} sue${known>1?"s":""} sur ${CARDS.length}`;
+  const el=$("fc");
+  if(!deck.length){el.innerHTML=`<div><div class="front">Paquet vide</div><p class="hint">Tu connais toutes les cartes de ce paquet. Repasse sur « Tous les auteurs et modèles ».</p></div>`;return}
+  const c=deck[ci];
+  el.innerHTML=`<span class="side-l">${ci+1} / ${deck.length}${S.c[c.id]===1?" · sue":S.c[c.id]===0?" · à revoir":""}</span>`+(flipped?`<div class="back"><b>${c.f}</b>${c.b}</div>`:`<div class="front">${c.f}</div>`);
+}
+const flip=()=>{flipped=!flipped;card()};
+const go=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;flipped=false;card()};
+const mark=v=>{if(!deck.length)return;S.c[deck[ci].id]=v;save();go(1)};
+$("fc").onclick=flip;$("fcFlip").onclick=flip;$("fcPrev").onclick=()=>go(-1);
+$("fcYes").onclick=()=>mark(1);$("fcNo").onclick=()=>mark(0);
+$("fcSet").onchange=buildDeck;$("fcShuffle").onclick=()=>{deck=shuf(deck);ci=0;flipped=false;card()};
+
+// ---------- Fiches ----------
+const fparts=new Set(["P1","P2","P3","P4"]);
+function fiches(){
+  const s=$("fSearch").value.trim().toLowerCase();
+  const strip=t=>t.replace(/<[^>]+>/g,"").toLowerCase();
+  const html=FICHES.filter(f=>fparts.has(f[0])).map(f=>{
+    const pts=s?f[2].filter(p=>strip(p).includes(s)||f[1].toLowerCase().includes(s)):f[2];
+    if(!pts.length)return "";
+    return `<article class="fiche"><span class="tag">${PARTS[f[0]].split(" · ")[0]}</span><h3>${f[1]}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join("")}</ul></article>`}).join("");
+  $("fGrid").innerHTML=html||`<p class="empty">Aucun résultat pour « ${s.replace(/[<>&"]/g,"")} ».</p>`;
+}
+partChips($("fParts"),fparts,fiches);$("fSearch").oninput=fiches;
+
+// ---------- Pièges & planning ----------
+$("pBody").innerHTML=PIEGES.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+function plan(){
+  const n=new Date(),today=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+  $("plan").innerHTML=PLAN.map((d,i)=>`<li class="${d[0]===today?"today":""}"><div class="d">${d[1]}<small>${d[2]||"jour du partiel"}${d[0]===today?" · aujourd'hui":""}</small></div><div>${d[3].map((t,j)=>`<label><input type="checkbox" id="p${i}-${j}" ${S.p["p"+i+"-"+j]?"checked":""}><span>${t}</span></label>`).join("")}</div></li>`).join("");
+}
+$("plan").onchange=e=>{if(e.target.type==="checkbox"){S.p[e.target.id]=e.target.checked?1:0;save()}};
+
+// ---------- routing & keys ----------
+const VIEWS=["qcm","cartes","fiches","pieges","planning"];
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v="qcm";
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  return v;
+}
+addEventListener("hashchange",route);
+addEventListener("keydown",e=>{
+  if(e.target.matches("input,select,textarea"))return;
+  const v=route();
+  if(v==="qcm"&&run&&run.i<run.list.length){
+    if(/^[1-4]$/.test(e.key)){const q=run.list[run.i];if(!q.done&&+e.key<=q.sh.length){answer(+e.key-1)}}
+    else if(e.key==="Enter"&&!$("qNext")?.disabled&&document.activeElement!==$("qNext")){e.preventDefault();$("qNext")?.click()}
+  }
+  if(v==="cartes"){if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)}
+});
+
+route();header();bars();poolHint();buildDeck();fiches();plan();start();
+}
+</script>
+</body>
+</html>
